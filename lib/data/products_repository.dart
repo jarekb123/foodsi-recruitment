@@ -41,15 +41,11 @@ class ProductsRepository {
     final index = _products.indexWhere((p) => p.id == productId);
     if (index == -1) return;
     final product = _products[index];
-    if (product.itemsLeft > 1) {
-      _products[index] = Product(
-        id: product.id,
-        name: product.name,
-        price: product.price,
-        itemsLeft: product.itemsLeft - 1,
-      );
-    } else {
-      _products.removeAt(index);
-    }
+    _products[index] = Product(
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      itemsLeft: product.itemsLeft - 1,
+    );
   }
 }
